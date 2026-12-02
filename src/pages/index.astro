@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactLinks from '../components/ContactLinks.astro';
-import { site, pillars } from '../data/site';
+import { site } from '../data/site';
 ---
 <Base>
   <section class="hero" aria-labelledby="intro">
@@ -9,15 +9,9 @@ import { site, pillars } from '../data/site';
       <p class="eyebrow">{site.affiliation}</p>
       <h1 id="intro">{site.name}</h1>
       <p class="lead">{site.intro}</p>
-      <p class="bio">{site.bio} <a href="/about/">About me</a></p>
+      <p class="bio">{site.bio}</p>
       <ContactLinks />
     </div>
-    <img src={site.avatar} alt={site.name} width="460" height="460" />
-  </section>
-  <section id="research" class="section" aria-labelledby="research-title">
-    <h2 id="research-title">Research</h2>
-    <div class="grid gap-6 sm:grid-cols-3 pillars">
-      {pillars.map(pillar => <div><h3>{pillar.title}</h3><p>{pillar.text}</p></div>)}
-    </div>
+    <img src={site.avatar} alt={site.name} width="1024" height="1229" />
   </section>
 </Base>

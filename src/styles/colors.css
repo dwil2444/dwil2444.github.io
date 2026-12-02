@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
-  --surface: #FAF9F6;
+  --light-surface: #FAF9F6;
+  --surface: var(--light-surface);
   --paper: #F3F1EC;
   --line: #E2DFD7;
   --ink: #18181B;

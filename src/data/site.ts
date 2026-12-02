@@ -3,7 +3,7 @@ export const site = {
   affiliation: 'University of Virginia · Computer Science',
   intro: 'I study how machine learning models make decisions and where those decisions break down.',
   bio: 'I’m a PhD student in Computer Science at the University of Virginia, advised by Yangfeng Ji and affiliated with the ILP Lab.',
-  avatar: '/avatar.png',
+  avatar: '/avatar.jpg',
   cv: '/cv.pdf',
   links: [
     { icon: 'email', label: 'Email', href: 'mailto:dw3zn@virginia.edu' },
@@ -11,19 +11,14 @@ export const site = {
     { icon: 'scholar', label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=CIJsx4UAAAAJ&hl=en' },
     { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/dane-a-williamson/' },
   ] as const,
-  academicLinks: [
-    { label: 'Yangfeng Ji', href: 'https://yangfengji.net/' },
-    { label: 'ILP Lab', href: 'https://uvanlp.org/' },
-    { label: 'UVA Computer Science', href: 'https://engineering.virginia.edu/departments/computer-science' },
-  ],
 };
 
 export const navigation = [
-  { label: 'Research', href: '/#research' },
   { label: 'Publications', href: '/publications/' },
+  { label: 'Experience', href: '/experience/' },
   { label: 'Teaching', href: '/teaching/' },
   { label: 'Notes', href: '/posts/' },
-  { label: 'CV', href: '/cv/' },
+  { label: 'CV', href: site.cv },
 ];
 
 interface Course { title: string; terms: string; href?: string }
@@ -41,10 +36,4 @@ export const teaching: { institution: string; courses: Course[] }[] = [
     { title: 'CSCI 287 · Data Structures', terms: 'Fall 2019, Spring 2020' },
     { title: 'CSCI 296 · Web Programming', terms: 'Fall 2017, Spring 2018' },
   ] },
-];
-
-export const pillars = [
-  { title: 'Model explanations', text: 'Test whether explanations reveal the evidence a model uses to distinguish competing predictions.' },
-  { title: 'Reasoning robustness', text: 'Study how changes in wording affect language models’ ability to solve the same problem.' },
-  { title: 'Representation learning', text: 'Design latent representations that help generative models recognize unfamiliar inputs.' },
 ];
