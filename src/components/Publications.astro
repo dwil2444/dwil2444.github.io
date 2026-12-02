@@ -15,7 +15,12 @@ import PaperLink from './PaperLink.astro';
         {paper.links.map(link => <PaperLink {...link} />)}
         {paper.explainer && <PaperLink kind="explainer" label="Explainer" href={`/papers/${paper.slug}/`} />}
       </div>
-      {paper.abstract && <details class="abstract"><summary>Abstract (summary)</summary><p>{paper.abstract}</p></details>}
+      {paper.abstract && (
+        <details class="abstract">
+          <summary>Abstract (summary)</summary>
+          <p id={`${paper.slug}-abstract`}>{paper.abstract}</p>
+        </details>
+      )}
       {paper.bibtex && <Citation bibtex={paper.bibtex} />}
     </article>
   ))}

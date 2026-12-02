@@ -41,7 +41,11 @@ export const papers: Paper[] = [
     status: 'Accepted, forthcoming',
     takeaway: 'LACE measures how sentence structure adds to processing difficulty beyond what sentence length alone can explain.',
     abstract: 'LACE-Core estimates the cost of maintaining and connecting syntactic dependencies. LACE-Full also accounts for new entities introduced in the text. LACE-Full aligns more closely with human judgments of text simplification, while LACE-Core better isolates structural difficulty from sentence length.',
-    links: [{ kind: 'paper', label: 'PDF', href: 'https://openreview.net/pdf?id=YgdPu6JNTm' }],
+    links: [
+      { kind: 'paper', label: 'PDF', href: 'https://openreview.net/pdf?id=YgdPu6JNTm' },
+      { kind: 'code', label: 'Code', href: 'https://github.com/dwil2444/DLT_Benchmarking' },
+      { kind: 'explainer', label: 'Explainer', href: '#lace-abstract' },
+    ],
     bibtex: `@inproceedings{williamson2027lace,
   title = {{LACE}: Locality-Aware Complexity Estimation},
   author = {Williamson, Dane and Gihlstorf, Caroline and Ji, Yangfeng},
