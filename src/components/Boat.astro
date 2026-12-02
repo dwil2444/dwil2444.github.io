@@ -1,0 +1,16 @@
+---
+interface Props { class?: string }
+---
+<svg viewBox="0 0 400 222" class={Astro.props.class} aria-hidden="true">
+  <rect width="400" height="222" fill="#e1edec"/>
+  <circle cx="329" cy="54" r="22" fill="#f4cf82"/>
+  <path d="M0 154L95 112l61 42 86-29 158 33v64H0z" fill="#c0d9d5"/>
+  <path d="M0 163h400v59H0z" fill="#9ebfc0"/>
+  <path d="M0 192h113m32 0h81m53 0h121M40 206h152m52 0h93" stroke="#d7e9e7" stroke-width="2"/>
+  <path d="M206 39v107" stroke="#20444b" stroke-width="3"/>
+  <path d="M200 49l-53 87h53z" fill="#fffaf0" stroke="#20444b" stroke-width="2"/>
+  <path d="M213 74l36 62h-36z" fill="#e7af63" stroke="#20444b" stroke-width="2"/>
+  <path d="M130 145h151l-23 28h-98z" fill="#26515a"/>
+  <path d="M274 148h19v13h-14v12h-7v-15z" fill="#183943"/>
+  <slot />
+</svg>

@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { publishedNotes, topics } from '../../data/notes';
+import 'katex/dist/katex.min.css';
+
+export const getStaticPaths = (async () => {
+  const notes = await publishedNotes();
+  return [
+    ...notes.map(note => ({ params: { slug: note.id }, props: { kind: 'article' as const, note } })),
+    ...topics.map(topic => ({
+      params: { slug: topic.slug },
+      props: { kind: 'topic' as const, topic, notes: notes.filter(note => note.id.startsWith(topic.slug + '/')) },
+    })),
+  ];
+}) satisfies GetStaticPaths;
+
+const props = Astro.props;
+const title = props.kind === 'article' ? props.note.data.title : props.topic.title;
+const Content = props.kind === 'article' ? (await render(props.note)).Content : undefined;
+---
+<Base title={title}>
+  <div class="page-heading"><a class="back-link" href="/posts/">All notes</a><h1>{title}</h1></div>
+  {Content && <article class="prose"><Content /></article>}
+  {props.kind === 'topic' && (props.notes.length ? (
+    <ul class="prose">{props.notes.map(note => <li><a href={`/posts/${note.id}/`}>{note.data.title}</a></li>)}</ul>
+  ) : <p>No notes published in this topic yet.</p>)}
+</Base>

@@ -1,0 +1,46 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Authors from '../../components/Authors.astro';
+import Citation from '../../components/Citation.astro';
+import Saliency from '../../components/visuals/Saliency.astro';
+import Syntax from '../../components/visuals/Syntax.astro';
+import { papers } from '../../data/papers';
+
+export const getStaticPaths = (() => papers.flatMap(paper => paper.explainer ? [{
+  params: { slug: paper.slug },
+  props: { paper, explainer: paper.explainer },
+}] : [])) satisfies GetStaticPaths;
+const { paper, explainer } = Astro.props;
+const { visual } = explainer;
+---
+<Base title={explainer.name} description={paper.takeaway}>
+  <article class="paper">
+    <div class="page-heading">
+      <a class="back-link" href="/publications/">All publications</a>
+      <p class="eyebrow">{paper.venue} · {paper.year}</p>
+      <h1>{paper.title}</h1>
+      <p class="authors"><Authors authors={paper.authors} /></p>
+      <p class="lead">{paper.takeaway}</p>
+      <div class="link-row"><a href="#walkthrough">Try the demo</a><a href="#artifacts">Paper and code</a></div>
+    </div>
+    <section class="section">
+      <h2>Problem &amp; intuition</h2>
+      <p>{explainer.problem}</p>
+    </section>
+    <section class="section" id="walkthrough">
+      <h2>Interactive walkthrough</h2>
+      {visual.kind === 'saliency' && <Saliency data={visual.data} />}
+      {visual.kind === 'syntax' && <Syntax data={visual.data} />}
+    </section>
+    <section class="section">
+      <h2>Key findings</h2>
+      <ul class="findings">{explainer.findings.map(finding => <li>{finding}</li>)}</ul>
+    </section>
+    {paper.bibtex && <section class="section"><h2>Citation</h2><Citation bibtex={paper.bibtex} /></section>}
+    <section class="section" id="artifacts">
+      <h2>Artifacts</h2>
+      <div class="link-row">{paper.links.map(link => <a href={link.href}>{link.label}</a>)}</div>
+    </section>
+  </article>
+</Base>

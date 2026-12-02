@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Curriculum vitae">
+  <div class="page-heading"><h1>Curriculum vitae</h1><p class="lead">{site.name}</p></div>
+  <div class="link-row"><a class="button" href={site.cv}>Open CV (PDF)</a><a href={site.cv} download="Dane-Williamson-CV.pdf">Download PDF</a></div>
+</Base>

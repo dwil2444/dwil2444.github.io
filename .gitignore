@@ -1,16 +1,8 @@
-# Generated files by hugo
-/public/
-/resources/_gen/
-/assets/jsconfig.json
-hugo_stats.json
+# Astro
+/node_modules/
+/.astro/
+/dist/
 
-# Executable may be added to repository
-hugo.exe
-hugo.darwin
-hugo.linux
-
-# Temporary lock file while building
-/.hugo_build.lock
 # General
 .DS_Store
 .AppleDouble
@@ -38,3 +30,8 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+
+# Other
+
+update.MD

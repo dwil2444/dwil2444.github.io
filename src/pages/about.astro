@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, pillars } from '../data/site';
+---
+<Base title="About">
+  <div class="page-heading"><h1>About</h1><p class="lead">{site.bio}</p></div>
+  <div class="link-row">{site.academicLinks.map(link => <a href={link.href}>{link.label}</a>)}</div>
+  <section class="section">
+    <h2>Research interests</h2>
+    <div class="grid gap-6 sm:grid-cols-3 pillars">
+      {pillars.map(pillar => <div><h3>{pillar.title}</h3><p>{pillar.text}</p></div>)}
+    </div>
+  </section>
+</Base>

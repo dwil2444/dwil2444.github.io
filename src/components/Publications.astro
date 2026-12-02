@@ -1,0 +1,21 @@
+---
+import { papers } from '../data/papers';
+import Authors from './Authors.astro';
+import Citation from './Citation.astro';
+---
+<div class="publication-list">
+  {papers.map(paper => (
+    <article class="publication">
+      <div class="eyebrow">{paper.venue} · {paper.year}</div>
+      <h3><a href={paper.explainer ? `/papers/${paper.slug}/` : paper.links[0].href}>{paper.title}</a></h3>
+      <p class="authors"><Authors authors={paper.authors} /></p>
+      <p>{paper.takeaway}</p>
+      <div class="link-row actions">
+        {paper.links.map(link => <a href={link.href}>{link.label}</a>)}
+        {paper.explainer && <a href={`/papers/${paper.slug}/`}>Explainer</a>}
+      </div>
+      {paper.abstract && <details class="abstract"><summary>Abstract (summary)</summary><p>{paper.abstract}</p></details>}
+      {paper.bibtex && <Citation bibtex={paper.bibtex} />}
+    </article>
+  ))}
+</div>
