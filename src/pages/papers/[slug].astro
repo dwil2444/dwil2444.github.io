@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Authors from '../../components/Authors.astro';
 import Citation from '../../components/Citation.astro';
+import PaperLink from '../../components/PaperLink.astro';
 import Saliency from '../../components/visuals/Saliency.astro';
 import Syntax from '../../components/visuals/Syntax.astro';
 import { papers } from '../../data/papers';
@@ -40,7 +41,7 @@ const { visual } = explainer;
     {paper.bibtex && <section class="section"><h2>Citation</h2><Citation bibtex={paper.bibtex} /></section>}
     <section class="section" id="artifacts">
       <h2>Artifacts</h2>
-      <div class="link-row">{paper.links.map(link => <a href={link.href}>{link.label}</a>)}</div>
+      <div class="link-row actions">{paper.links.map(link => <PaperLink {...link} />)}</div>
     </section>
   </article>
 </Base>

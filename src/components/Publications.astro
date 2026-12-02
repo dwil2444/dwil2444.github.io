@@ -2,17 +2,18 @@
 import { papers } from '../data/papers';
 import Authors from './Authors.astro';
 import Citation from './Citation.astro';
+import PaperLink from './PaperLink.astro';
 ---
 <div class="publication-list">
   {papers.map(paper => (
     <article class="publication">
-      <div class="eyebrow">{paper.venue} · {paper.year}</div>
-      <h3><a href={paper.explainer ? `/papers/${paper.slug}/` : paper.links[0].href}>{paper.title}</a></h3>
+      <div class="eyebrow">{paper.venue} · {paper.year}{paper.status && ` · ${paper.status}`}</div>
+      <h2><a href={paper.explainer ? `/papers/${paper.slug}/` : paper.links[0].href}>{paper.title}</a></h2>
       <p class="authors"><Authors authors={paper.authors} /></p>
       <p>{paper.takeaway}</p>
       <div class="link-row actions">
-        {paper.links.map(link => <a href={link.href}>{link.label}</a>)}
-        {paper.explainer && <a href={`/papers/${paper.slug}/`}>Explainer</a>}
+        {paper.links.map(link => <PaperLink {...link} />)}
+        {paper.explainer && <PaperLink kind="explainer" label="Explainer" href={`/papers/${paper.slug}/`} />}
       </div>
       {paper.abstract && <details class="abstract"><summary>Abstract (summary)</summary><p>{paper.abstract}</p></details>}
       {paper.bibtex && <Citation bibtex={paper.bibtex} />}

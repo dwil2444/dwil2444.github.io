@@ -45,17 +45,18 @@ const first = data.examples[0];
         const selected = example.variants[wording.selectedIndex];
         prompt.textContent = selected.prompt;
         answer.textContent = example.answer;
-        summary.textContent = example.variants.map(variant => `${variant.label}: ${variant.accuracy}%`).join(' · ');
+        summary.textContent = example.variants.map(variant => `${variant.label}${variant === selected ? ' (selected)' : ''}: ${variant.accuracy}%`).join(' · ');
         chart.replaceChildren(Plot.plot({
           width: 600,
           height: 180,
           marginLeft: 115,
           marginRight: 36,
-          ariaLabel: 'Illustrative accuracy by wording',
+          ariaLabel: 'Illustrative accuracy by wording. Selected: ' + selected.label,
+          color: { type: 'identity' },
           x: { domain: [0, 100], label: 'Illustrative accuracy (%)', grid: true, ticks: 5 },
           y: { domain: example.variants.map(variant => variant.label), label: null },
           marks: [Plot.barX(example.variants, {
-            x: 'accuracy', y: 'label', fill: variant => variant === selected ? '#484079' : '#a098c1',
+            x: 'accuracy', y: 'label', fill: variant => variant === selected ? 'var(--chart-selected)' : 'var(--chart-bar)',
           })],
         }));
       };

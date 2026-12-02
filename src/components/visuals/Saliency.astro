@@ -18,7 +18,7 @@ const { data } = Astro.props;
         <figcaption>{label}</figcaption>
         <Boat>
           {data.regions.map(region => (
-            <circle cx={region.x} cy={region.y} r={region.radius} fill="#ed8635"
+            <circle cx={region.x} cy={region.y} r={region.radius} fill="var(--figure-vermilion)"
               opacity={region.baseline[index] * .8} data-baseline={region.baseline[index]}
               data-contrastive={region.contrastive[index]} />
           ))}
