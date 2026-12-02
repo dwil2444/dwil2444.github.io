@@ -2,11 +2,14 @@ export const site = {
   name: 'Dane Williamson',
   affiliation: 'University of Virginia · Computer Science',
   intro: 'I study how machine learning models make decisions and where those decisions break down.',
-  bio: 'I’m a PhD student in Computer Science at the University of Virginia, advised by Yangfeng Ji and affiliated with the ILP Lab.',
+  bio: {
+    intro: 'PhD student in Computer Science at the University of Virginia, advised by Yangfeng Ji and affiliated with the',
+    lab: { label: 'ILP Lab', href: 'https://uvanlp.org/team/' },
+  },
   avatar: '/avatar.jpg',
-  cv: '/cv.pdf',
   links: [
     { icon: 'email', label: 'Email', href: 'mailto:dw3zn@virginia.edu' },
+    { icon: 'cv', label: 'CV', href: '/cv.pdf' },
     { icon: 'github', label: 'GitHub', href: 'https://github.com/dwil2444' },
     { icon: 'scholar', label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=CIJsx4UAAAAJ&hl=en' },
     { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/dane-a-williamson/' },
@@ -18,7 +21,6 @@ export const navigation = [
   { label: 'Experience', href: '/experience/' },
   { label: 'Teaching', href: '/teaching/' },
   { label: 'Notes', href: '/posts/' },
-  { label: 'CV', href: site.cv },
 ];
 
 interface Course { title: string; terms: string; href?: string }
