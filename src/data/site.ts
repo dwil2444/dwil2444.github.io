@@ -6,11 +6,11 @@ export const site = {
   avatar: '/avatar.png',
   cv: '/cv.pdf',
   links: [
-    { label: 'Email', href: 'mailto:dw3zn@virginia.edu' },
-    { label: 'GitHub', href: 'https://github.com/dwil2444' },
-    { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=CIJsx4UAAAAJ&hl=en' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dane-a-williamson/' },
-  ],
+    { icon: 'email', label: 'Email', href: 'mailto:dw3zn@virginia.edu' },
+    { icon: 'github', label: 'GitHub', href: 'https://github.com/dwil2444' },
+    { icon: 'scholar', label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=CIJsx4UAAAAJ&hl=en' },
+    { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/dane-a-williamson/' },
+  ] as const,
   academicLinks: [
     { label: 'Yangfeng Ji', href: 'https://yangfengji.net/' },
     { label: 'ILP Lab', href: 'https://uvanlp.org/' },
