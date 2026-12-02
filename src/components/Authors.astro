@@ -1,0 +1,5 @@
+---
+interface Props { authors: string[] }
+const { authors } = Astro.props;
+---
+<span>{authors.map((author, index) => <>{index > 0 && ', '}{/^Dane (A\.? )?Williamson$/.test(author) ? <strong>{author}</strong> : author}</>)}</span>

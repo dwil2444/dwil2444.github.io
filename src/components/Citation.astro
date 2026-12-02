@@ -1,0 +1,32 @@
+---
+interface Props { bibtex: string }
+const { bibtex } = Astro.props;
+---
+<details class="citation">
+  <summary>BibTeX</summary>
+  <citation-copy class="citation-body">
+    <pre><code>{bibtex}</code></pre>
+    <button type="button" hidden>Copy BibTeX</button>
+    <span role="status"></span>
+  </citation-copy>
+</details>
+<script>
+  class CitationCopy extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      const code = this.querySelector('code');
+      const status = this.querySelector('[role="status"]');
+      if (!button || !code || !status || !navigator.clipboard) return;
+      button.hidden = false;
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? '');
+          status.textContent = 'Copied.';
+        } catch {
+          status.textContent = 'Select the citation above to copy it.';
+        }
+      };
+    }
+  }
+  customElements.define('citation-copy', CitationCopy);
+</script>

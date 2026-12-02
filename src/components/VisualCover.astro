@@ -1,0 +1,25 @@
+---
+import Boat from './Boat.astro';
+interface Props { kind: 'saliency' | 'syntax' }
+---
+<div class:list={['visual-cover', Astro.props.kind]}>
+  {Astro.props.kind === 'saliency' ? (
+    <Boat>
+      <circle cx="192" cy="95" r="40" fill="var(--figure-orange)" opacity=".55"/>
+      <circle cx="192" cy="95" r="27" fill="none" stroke="var(--figure-vermilion)" stroke-width="2"/>
+      <circle cx="280" cy="156" r="22" fill="var(--figure-blue)" opacity=".65"/>
+    </Boat>
+  ) : (
+    <svg viewBox="0 0 400 222" aria-hidden="true">
+      <rect width="400" height="222" fill="var(--paper)"/>
+      <path d="M54 155h292M54 112h292M54 69h292" stroke="var(--line)" stroke-dasharray="4 5"/>
+      <path d="M54 171h292" stroke="var(--control-line)"/>
+      <path d="M84 70h52v101H84z" fill="var(--chart-selected)"/>
+      <path d="M174 93h52v78h-52z" fill="var(--chart-bar)"/>
+      <path d="M264 122h52v49h-52z" fill="var(--chart-bar)"/>
+      <g font-size="13" fill="var(--ink)" text-anchor="middle" font-family="system-ui">
+        <text x="110" y="195">Direct</text><text x="200" y="195">Reordered</text><text x="290" y="195">Embedded</text>
+      </g>
+    </svg>
+  )}
+</div>

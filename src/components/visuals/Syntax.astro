@@ -1,0 +1,74 @@
+---
+import type { SyntaxData } from '../../data/visuals';
+interface Props { data: SyntaxData }
+const { data } = Astro.props;
+const first = data.examples[0];
+---
+<syntax-demo class="demo" data-examples={JSON.stringify(data.examples)}>
+  <p class="demo-note">Illustrative examples · prompts and percentages are synthetic.</p>
+  <div class="controls">
+    <label class="control">Problem
+      <select data-problem disabled>
+        {data.examples.map((example, index) => <option value={index}>{example.label}</option>)}
+      </select>
+    </label>
+    <label class="control">Wording
+      <select data-variant disabled>
+        {first.variants.map((variant, index) => <option value={index}>{variant.label}</option>)}
+      </select>
+    </label>
+  </div>
+  <div class="prompt" aria-live="polite">
+    <p data-prompt>{first.variants[0].prompt}</p>
+    <p class="muted">Correct answer: <strong data-answer>{first.answer}</strong></p>
+  </div>
+  <div data-chart></div>
+  <p class="chart-summary" data-summary aria-live="polite">{first.variants.map(variant => `${variant.label}: ${variant.accuracy}%`).join(' · ')}</p>
+</syntax-demo>
+<script>
+  import * as Plot from '@observablehq/plot';
+  import type { SyntaxData } from '../../data/visuals';
+
+  class SyntaxDemo extends HTMLElement {
+    connectedCallback() {
+      const problem = this.querySelector<HTMLSelectElement>('[data-problem]');
+      const wording = this.querySelector<HTMLSelectElement>('[data-variant]');
+      const prompt = this.querySelector('[data-prompt]');
+      const answer = this.querySelector('[data-answer]');
+      const chart = this.querySelector('[data-chart]');
+      const summary = this.querySelector('[data-summary]');
+      if (!problem || !wording || !prompt || !answer || !chart || !summary || !this.dataset.examples) return;
+
+      const examples: SyntaxData['examples'] = JSON.parse(this.dataset.examples);
+      const render = () => {
+        const example = examples[problem.selectedIndex];
+        const selected = example.variants[wording.selectedIndex];
+        prompt.textContent = selected.prompt;
+        answer.textContent = example.answer;
+        summary.textContent = example.variants.map(variant => `${variant.label}${variant === selected ? ' (selected)' : ''}: ${variant.accuracy}%`).join(' · ');
+        chart.replaceChildren(Plot.plot({
+          width: 600,
+          height: 180,
+          marginLeft: 115,
+          marginRight: 36,
+          ariaLabel: 'Illustrative accuracy by wording. Selected: ' + selected.label,
+          color: { type: 'identity' },
+          x: { domain: [0, 100], label: 'Illustrative accuracy (%)', grid: true, ticks: 5 },
+          y: { domain: example.variants.map(variant => variant.label), label: null },
+          marks: [Plot.barX(example.variants, {
+            x: 'accuracy', y: 'label', fill: variant => variant === selected ? 'var(--chart-selected)' : 'var(--chart-bar)',
+          })],
+        }));
+      };
+      problem.disabled = false;
+      wording.disabled = false;
+      problem.onchange = () => {
+        wording.replaceChildren(...examples[problem.selectedIndex].variants.map(variant => new Option(variant.label)));
+        render();
+      };
+      wording.onchange = render;
+      render();
+    }
+  }
+  customElements.define('syntax-demo', SyntaxDemo);
+</script>

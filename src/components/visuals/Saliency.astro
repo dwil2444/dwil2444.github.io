@@ -1,0 +1,60 @@
+---
+import Boat from '../Boat.astro';
+import type { SaliencyData } from '../../data/visuals';
+interface Props { data: SaliencyData }
+const { data } = Astro.props;
+---
+<saliency-demo class="demo" data-baseline-summary={data.summaries.baseline} data-contrastive-summary={data.summaries.contrastive}>
+  <p class="demo-note">Illustrative example · hand-authored saliency scores.</p>
+  <label class="control">Attribution method
+    <select disabled>
+      <option value="baseline">Baseline</option>
+      <option value="contrastive">Contrastive</option>
+    </select>
+  </label>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {data.labels.map((label, index) => (
+      <figure>
+        <figcaption>{label}</figcaption>
+        <Boat>
+          {data.regions.map(region => (
+            <circle cx={region.x} cy={region.y} r={region.radius} fill="var(--figure-vermilion)"
+              opacity={region.baseline[index] * .8} data-baseline={region.baseline[index]}
+              data-contrastive={region.contrastive[index]} />
+          ))}
+        </Boat>
+      </figure>
+    ))}
+  </div>
+  <table class="score-table">
+    <caption>Region saliency (0 to 1). Darker overlays indicate higher scores.</caption>
+    <thead><tr><th scope="col">Region</th>{data.labels.map(label => <th scope="col">{label}</th>)}</tr></thead>
+    <tbody>{data.regions.map(region => <tr>
+      <th scope="row">{region.label}</th>
+      {data.labels.map((_, index) => <td data-baseline={region.baseline[index]} data-contrastive={region.contrastive[index]}>{region.baseline[index].toFixed(2)}</td>)}
+    </tr>)}</tbody>
+  </table>
+  <p data-summary aria-live="polite">{data.summaries.baseline}</p>
+</saliency-demo>
+<script>
+  class SaliencyDemo extends HTMLElement {
+    connectedCallback() {
+      const method = this.querySelector('select');
+      const summary = this.querySelector('[data-summary]');
+      if (!method || !summary) return;
+      method.disabled = false;
+      method.onchange = () => {
+        const contrastive = method.value === 'contrastive';
+        const key = contrastive ? 'data-contrastive' : 'data-baseline';
+        this.querySelectorAll('circle[data-baseline]').forEach(circle => {
+          circle.setAttribute('opacity', String(Number(circle.getAttribute(key)) * .8));
+        });
+        this.querySelectorAll('td[data-baseline]').forEach(cell => {
+          cell.textContent = Number(cell.getAttribute(key)).toFixed(2);
+        });
+        summary.textContent = (contrastive ? this.dataset.contrastiveSummary : this.dataset.baselineSummary) ?? '';
+      };
+    }
+  }
+  customElements.define('saliency-demo', SaliencyDemo);
+</script>

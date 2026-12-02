@@ -1,19 +1,10 @@
-HUGO=hugo
-PORT=1313
-
-.PHONY: serve build clean new
+.PHONY: serve build preview
 
 serve:
-	$(HUGO) server -D --port $(PORT)
+	npm run dev
 
 build:
-	$(HUGO)
+	npm run build
 
-clean:
-	rm -rf public resources
-
-new:
-ifndef name
-	$(error "Usage: make new name=my-post")
-endif
-	$(HUGO) new content/posts/$(name).md
+preview:
+	npm run preview

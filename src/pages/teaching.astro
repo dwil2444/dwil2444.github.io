@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { teaching } from '../data/site';
+---
+<Base title="Teaching">
+  <div class="page-heading"><h1>Teaching</h1></div>
+  {teaching.map(group => (
+    <section class="teaching-group">
+      <h2>{group.institution}</h2>
+      <ul>{group.courses.map(course => (
+        <li>
+          {course.href ? <a href={course.href}>{course.title}</a> : <span>{course.title}</span>}
+          <span class="muted">{course.terms}</span>
+        </li>
+      ))}</ul>
+    </section>
+  ))}
+</Base>

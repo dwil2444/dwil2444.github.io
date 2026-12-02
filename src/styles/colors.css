@@ -1,0 +1,46 @@
+:root {
+  color-scheme: light;
+  --light-surface: #FAF9F6;
+  --surface: var(--light-surface);
+  --paper: #F3F1EC;
+  --line: #E2DFD7;
+  --ink: #18181B;
+  --muted: #55534F;
+  --accent: #1E40AF;
+  --control-line: #858076;
+  --hover-surface: #E9E6DE;
+
+  /* Okabe–Ito colors are reserved for figures. */
+  --figure-blue: #0072B2;
+  --figure-sky-blue: #56B4E9;
+  --figure-orange: #E69F00;
+  --figure-vermilion: #D55E00;
+  --chart-bar: var(--figure-blue);
+  --chart-selected: var(--figure-vermilion);
+
+  /* The illustration uses the same scene in both themes. */
+  --boat-sky: #E1EDEC;
+  --boat-hills: #C0D9D5;
+  --boat-water: #9EBFC0;
+  --boat-ripples: #D7E9E7;
+  --boat-sail: #FFFAF0;
+  --boat-outline: #20444B;
+  --boat-hull: #26515A;
+  --boat-motor: #183943;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #1B1B1D;
+    --paper: #242426;
+    --line: #3D3B39;
+    --ink: #F1EFEA;
+    --muted: #BBB7AF;
+    --accent: #A4BBFF;
+    --control-line: #817C74;
+    --hover-surface: #303033;
+    --chart-bar: var(--figure-sky-blue);
+    --chart-selected: var(--figure-orange);
+  }
+}
